@@ -1,0 +1,105 @@
+version: '3.9'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: nlp-postgres
+    environment:
+      POSTGRES_DB: nlp_db
+      POSTGRES_USER: nlp_user
+      POSTGRES_PASSWORD: nlp_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - nlp-network
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: nlp-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - nlp-network
+
+  # Milvus Vector Store
+  milvus:
+    image: milvusdb/milvus:latest
+    container_name: nlp-milvus
+    environment:
+      COMMON_STORAGETYPE: local
+    ports:
+      - "19530:19530"
+      - "9091:9091"
+    volumes:
+      - milvus_data:/var/lib/milvus
+    networks:
+      - nlp-network
+
+  # FastAPI Backend
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    container_name: nlp-api
+    environment:
+      DATABASE_URL: postgresql://nlp_user:nlp_password@postgres:5432/nlp_db
+      REDIS_URL: redis://redis:6379
+      LLM_PROVIDER: openai
+      MODEL_NAME: gpt-3.5-turbo
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+      - milvus
+    networks:
+      - nlp-network
+    volumes:
+      - ./apps/api:/app
+
+  # Next.js Frontend
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: ../../docker/web.Dockerfile
+    container_name: nlp-web
+    environment:
+      NEXT_PUBLIC_API_URL: http://api:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    networks:
+      - nlp-network
+    volumes:
+      - ./apps/web:/app
+
+  # Celery Worker
+  worker:
+    build:
+      context: .
+      dockerfile: docker/worker.Dockerfile
+    container_name: nlp-worker
+    environment:
+      DATABASE_URL: postgresql://nlp_user:nlp_password@postgres:5432/nlp_db
+      REDIS_URL: redis://redis:6379
+      LLM_PROVIDER: openai
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - nlp-network
+    volumes:
+      - ./apps/api:/app
+
+networks:
+  nlp-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  milvus_data:

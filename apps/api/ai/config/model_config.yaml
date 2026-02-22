@@ -1,0 +1,28 @@
+model_config:
+  # LLM Provider: openai, anthropic, local
+  provider: openai
+  model_name: gpt-3.5-turbo
+  temperature: 0.7
+  max_tokens: 2048
+  top_p: 0.9
+
+rag_config:
+  # Embedding Model
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  embedding_dim: 384
+  
+  # Vector Store
+  vector_store_type: milvus
+  vector_store_host: localhost
+  vector_store_port: 19530
+  
+  # Chunk Settings
+  chunk_size: 512
+  chunk_overlap: 50
+  top_k: 5
+
+inference_config:
+  # Inference settings
+  timeout: 30
+  max_retries: 3
+  batch_size: 32
