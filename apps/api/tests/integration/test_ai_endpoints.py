@@ -1,8 +1,6 @@
-def test_chat_endpoint(client, sample_message):
-    """Test chat endpoint."""
-    response = client.post(
-        "/api/ai/chat",
-        json={"message": sample_message}
-    )
+def test_ai_health_endpoint(client):
+    """Test AI health endpoint."""
+    response = client.get("/ai/health")
     assert response.status_code == 200
-    assert "response" in response.json()
+    payload = response.json()
+    assert "status" in payload

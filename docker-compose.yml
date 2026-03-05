@@ -68,7 +68,7 @@ services:
       dockerfile: ../../docker/web.Dockerfile
     container_name: nlp-web
     environment:
-      NEXT_PUBLIC_API_URL: http://api:8000
+      NEXT_PUBLIC_API_BASE_URL: http://api:8000
     ports:
       - "3000:3000"
     depends_on:
@@ -84,6 +84,7 @@ services:
       context: .
       dockerfile: docker/worker.Dockerfile
     container_name: nlp-worker
+    command: ["python", "scripts/simple_scheduler.py", "--interval", "60"]
     environment:
       DATABASE_URL: postgresql://nlp_user:nlp_password@postgres:5432/nlp_db
       REDIS_URL: redis://redis:6379

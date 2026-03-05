@@ -1,157 +1,167 @@
-# NLP AI Platform
+# Basir-OSINT
 
-Advanced Natural Language Processing platform with Retrieval-Augmented Generation (RAG), built with Next.js, FastAPI, and modern LLM integrations.
+منصة عربية لتحليل الأخبار والبيانات المفتوحة وفق منهجية OSINT، ومطوّرة باستخدام:
+- Backend: FastAPI (`apps/api`)
+- Frontend: Next.js (`apps/web`)
+- واجهة Legacy داخل `apps/web/public/legacy-ui`
 
-## ✨ Features
+## الحالة الحالية
 
-- **Modern Stack**: Next.js (React) + FastAPI (Python)
-- **LLM Agnostic**: Support for OpenAI, Anthropic, and local models
-- **RAG Pipeline**: Vector embeddings + semantic search
-- **Async First**: Fully async backend with proper concurrency
-- **Production Ready**: Docker, testing, logging, monitoring
-- **Feature-Based Architecture**: Scalable, maintainable structure
+- ✅ المشروع يعمل محليًا عبر سكربتات التشغيل الجاهزة.
+- ✅ واجهة الويب تعمل على `http://127.0.0.1:3000`.
+- ✅ API يعمل على `http://127.0.0.1:8000`.
+- ✅ Swagger على `http://127.0.0.1:8000/docs`.
 
-## 🚀 Quick Start
+## نسخ الويب الحالية
 
-### Prerequisites
+القيم أدناه تعكس الحالة الفعلية الحالية في `apps/web/package.json`:
 
-- Node.js 20+
-- Python 3.11+
-- Docker & Docker Compose
-- PostgreSQL 16
-- Redis 7
-- Milvus Vector Store
+- `next`: `^15.5.10`
+- `react`: `^18.3.1`
+- `react-dom`: `^18.3.1`
+- `typescript`: `^5.0.0`
+- `eslint`: `^8.57.1`
+- `eslint-config-next`: `^15.5.10`
 
-### Installation
+## التشغيل السريع (موصى به على Windows)
 
-```bash
-# Clone and setup
-git clone <repo>
-cd nlp-project
+من جذر المشروع:
 
-# Run setup script
-bash scripts/setup_env.sh
-
-# Start services
-docker-compose up -d
+```powershell
+./scripts/start_local.ps1
 ```
 
-### Access Points
+هذا السكربت يقوم بـ:
+- إنشاء/استخدام `.venv`
+- تثبيت متطلبات API عند الحاجة
+- تثبيت متطلبات Web عند الحاجة
+- تشغيل API وWeb والتحقق من الصحة
 
-- Frontend: http://localhost:3000
-- Backend: http://localhost:8000
-- API Docs: http://localhost:8000/docs
+للتشخيص أثناء الإقلاع (إظهار حالة الجاهزية كل دورة):
 
-## 📁 Project Structure
-
-```
-nlp-project/
-├── apps/
-│   ├── web/              # Next.js frontend
-│   └── api/              # FastAPI backend
-├── docker/               # Dockerfiles
-├── scripts/              # Utility scripts
-├── docs/                 # Documentation
-└── docker-compose.yml    # Infrastructure
+```powershell
+./scripts/start_local.ps1 -VerboseStatus
 ```
 
-## 🔧 Development
+للتشغيل بدون مراقبة حية للـ logs:
 
-### Frontend Development
-
-```bash
-cd apps/web
-npm install
-npm run dev
+```powershell
+./scripts/start_local.ps1 -NoMonitor -OpenBrowser:$false
 ```
 
-### Backend Development
+إيقاف الخدمات:
 
-```bash
+```powershell
+./scripts/stop_local.ps1
+```
+
+اختصارات Batch:
+
+```bat
+start_local.bat
+stop_local.bat
+```
+
+## التشغيل اليدوي (بدون السكربتات)
+
+### API
+
+```powershell
 cd apps/api
-pip install -r requirements.txt
-uvicorn app.main:app --reload
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-### Running Tests
+### Web
+
+```powershell
+cd apps/web
+npm run dev -- -p 3000
+```
+
+أوامر Web مفيدة يوميًا:
+
+```powershell
+cd apps/web
+npm run lint
+npm run lint:fix
+npm run type-check
+npm run build
+```
+
+## فحص الصحة
+
+```powershell
+python -c "import requests; print(requests.get('http://127.0.0.1:8000/health', timeout=30).status_code)"
+```
+
+المتوقع: `200`
+
+## بنية المشروع (مختصرة)
+
+```text
+Basir-OSINT/
+├─ apps/
+│  ├─ api/                  # FastAPI + منطق التحليل
+│  │  ├─ api/routes/        # المسارات (documents, events, ai, ...)
+│  │  ├─ core/              # ingestion, nlp, events, storage, ...
+│  │  ├─ configs/settings.py
+│  │  └─ tests/
+│  └─ web/                  # Next.js
+│     ├─ app/
+│     ├─ components/
+│     └─ public/legacy-ui/
+├─ scripts/
+│  ├─ start_local.ps1
+│  └─ stop_local.ps1
+├─ docs/
+└─ docker-compose.yml
+```
+
+## الإعدادات المهمة (`.env`)
+
+أهم المتغيرات التي قد تحتاج تعديلها:
+- `DATABASE_URL` (الافتراضي SQLite محلي)
+- `AUTH_DISABLED` (افتراضيًا `true` للتطوير)
+- `JWT_SECRET_KEY`
+- `AI_PROVIDER`, `AI_BASE_URL`, `AI_MODEL`
+- `OPENAI_API_KEY` (فقط إذا اخترت مزود OpenAI)
+
+## قاعدة البيانات
+
+- الوضع المحلي الافتراضي يستخدم SQLite (`basir.db`).
+- عند استخدام PostgreSQL، يقوم التطبيق بتطبيق migrations تلقائيًا أثناء الإقلاع.
+
+## الاختبارات
+
+من `apps/api`:
+
+```powershell
+python -m pytest tests -v
+```
+
+أو من الجذر (Linux/macOS shell):
 
 ```bash
 bash scripts/run_tests.sh
 ```
 
-## 📚 Documentation
+## Docker (اختياري)
 
-- [Architecture](docs/architecture.md) - System design and components
-- [AI Design](docs/ai-design.md) - LLM & RAG implementation
-- [API Docs](docs/api.md) - REST API reference
+يوجد `docker-compose.yml` في الجذر. قبل الاعتماد عليه:
+- راجع القيم الافتراضية (DB/Redis/LLM)
+- عدّلها بما يناسب بيئتك
 
-## 🛠️ Configuration
+## الوثائق
 
-1. Copy `.env.example` to `.env`
-2. Fill in your API keys:
-   - OpenAI: `OPENAI_API_KEY`
-   - Anthropic: `ANTHROPIC_API_KEY`
-3. Configure LLM provider in `ai/config/model_config.yaml`
+- [QUICKSTART.md](QUICKSTART.md)
+- [docs/SETUP_GUIDE.md](docs/SETUP_GUIDE.md)
+- [docs/DOCKER_SETUP_GUIDE.md](docs/DOCKER_SETUP_GUIDE.md)
+- [docs/SQLITE_SETUP_GUIDE.md](docs/SQLITE_SETUP_GUIDE.md)
+- [docs/PGADMIN_GUIDE.md](docs/PGADMIN_GUIDE.md)
+- [docs/api.md](docs/api.md)
+- [docs/architecture.md](docs/architecture.md)
+- [docs/ai-design.md](docs/ai-design.md)
 
-## 📦 Key Dependencies
+## الترخيص
 
-### Frontend
-- Next.js 14
-- React 18
-- TailwindCSS
-
-### Backend
-- FastAPI
-- Pydantic
-- SQLAlchemy
-- Celery
-- uvicorn
-
-### AI Components
-- Sentence Transformers
-- Milvus
-- OpenAI SDK
-- Anthropic SDK
-
-## 🚢 Deployment
-
-### Docker Deployment
-
-```bash
-docker-compose up -d
-```
-
-### Environment-Specific
-
-- Development: `docker-compose.yml`
-- Production: `docker-compose.prod.yml` (create as needed)
-
-## 🧪 Testing
-
-```bash
-# Backend tests
-cd apps/api
-pytest tests/ -v
-
-# Coverage
-pytest tests/ --cov=.
-```
-
-## 📝 Contributing
-
-1. Create feature branch: `git checkout -b feature/name`
-2. Commit changes: `git commit -am 'Add feature'`
-3. Push to branch: `git push origin feature/name`
-4. Open Pull Request
-
-## 📄 License
-
-MIT
-
-## 🤝 Support
-
-For issues and questions, please open a GitHub issue or contact the team.
-
----
-
-**Built with ❤️ for advanced NLP applications**
+MIT — راجع [LICENSE](LICENSE)

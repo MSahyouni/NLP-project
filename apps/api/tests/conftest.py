@@ -7,9 +7,5 @@ from app.main import app
 
 @pytest.fixture
 def client():
-    return TestClient(app)
-
-
-@pytest.fixture
-def sample_message():
-    return "Hello, how can I help you?"
+    with TestClient(app) as test_client:
+        yield test_client
