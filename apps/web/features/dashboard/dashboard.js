@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Basir-OSINT — لوحة التحكم التنفيذية
  * لوحة مدير (افتراضي): KPIs + Top Flags + Top Events
  */
@@ -84,12 +84,12 @@
       html += '<div class="card" style="padding: 0.65rem 0.75rem;">';
       html += '<div style="display:flex; justify-content: space-between; gap: 0.75rem; align-items: baseline;">';
       html += '<strong>' + escapeHtml(f.flag_type || 'flag') + '</strong>';
-      html += '<span style="color: var(--text-muted); font-size: 0.85rem;">شدة: ' + escapeHtml(sev) + '</span>';
+      html += '<span style="color: var(--basir-syr-umber); font-size: 0.85rem;">شدة: ' + escapeHtml(sev) + '</span>';
       html += '</div>';
       if (f.rationale) {
-        html += '<div style="margin-top: 0.25rem; color: var(--text-muted); font-size: 0.9rem;">' + escapeHtml(f.rationale) + '</div>';
+        html += '<div style="margin-top: 0.25rem; color: var(--basir-syr-umber); font-size: 0.9rem;">' + escapeHtml(f.rationale) + '</div>';
       }
-      html += '<div style="margin-top: 0.25rem; color: var(--text-muted); font-size: 0.85rem;">' +
+      html += '<div style="margin-top: 0.25rem; color: var(--basir-syr-umber); font-size: 0.85rem;">' +
         escapeHtml((f.object_type || '') + ' / ' + (f.object_id || '')) +
       '</div>';
       html += '<div style="margin-top: 0.5rem; display:flex; gap:0.5rem; flex-wrap:wrap;">';
@@ -123,9 +123,9 @@
       html += '<div class="card" style="padding: 0.65rem 0.75rem;">';
       html += '<div style="display:flex; justify-content: space-between; gap: 0.75rem; align-items: baseline;">';
       html += '<strong>' + escapeHtml(title) + '</strong>';
-      html += '<span style="color: var(--text-muted); font-size: 0.85rem;">' + escapeHtml(status) + '</span>';
+      html += '<span style="color: var(--basir-syr-umber); font-size: 0.85rem;">' + escapeHtml(status) + '</span>';
       html += '</div>';
-      html += '<div style="margin-top: 0.25rem; color: var(--text-muted); font-size: 0.9rem;">مواقع: ' + escapeHtml(locs) + '</div>';
+      html += '<div style="margin-top: 0.25rem; color: var(--basir-syr-umber); font-size: 0.9rem;">مواقع: ' + escapeHtml(locs) + '</div>';
       if (e.id) {
         html += '<div style="margin-top:0.5rem;">' +
           '<button type="button" class="btn btn-xs btn-primary" data-action="open-event" data-event-id="' + escapeHtml(e.id) + '">عرض</button>' +
@@ -325,14 +325,14 @@
     
     var html = '<div class="document-modal-content" style="max-width: 900px;">';
     html += '<div class="document-modal-header">';
-    html += '<h3>📊 تقرير موجز AI <span style="color: var(--text-muted); font-size: 0.9rem;">(آخر ' + escapeHtml(String(hours || 24)) + ' ساعة)</span></h3>';
+    html += '<h3>📊 تقرير موجز AI <span style="color: var(--basir-syr-umber); font-size: 0.9rem;">(آخر ' + escapeHtml(String(hours || 24)) + ' ساعة)</span></h3>';
     html += '<button class="document-modal-close" id="brief-modal-close">×</button>';
     html += '</div>';
     html += '<div class="document-modal-body">';
     
     // Executive Summary
-    html += '<div style="margin-bottom: 1.5rem; padding: 1rem; background: var(--bg-secondary); border-radius: 6px; border-left: 4px solid var(--accent);">';
-    html += '<h4 style="margin: 0 0 0.5rem 0; color: var(--accent);">ملخص تنفيذي</h4>';
+    html += '<div style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(var(--basir-syr-wheat-rgb), 0.14); border-radius: 6px; border-left: 4px solid var(--basir-syr-forest);">';
+    html += '<h4 style="margin: 0 0 0.5rem 0; color: var(--basir-syr-forest);">ملخص تنفيذي</h4>';
     html += '<p style="margin: 0; line-height: 1.6;">' + escapeHtml(brief.executive_summary || '—') + '</p>';
     html += '</div>';
     
@@ -343,17 +343,18 @@
       for (var i = 0; i < brief.top_alerts.length; i++) {
         var alert = brief.top_alerts[i];
         var severity = (alert.severity || 'medium').toUpperCase();
-        var severityColor = '#6b7280'; // default
-        if (severity === 'CRITICAL' || severity === 'HIGH') severityColor = 'var(--error)';
-        else if (severity === 'MEDIUM') severityColor = 'var(--warning)';
-        else if (severity === 'LOW') severityColor = 'var(--success)';
-        html += '<div class="brief-alert-item" style="padding: 0.75rem; margin-bottom: 0.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; border-left: 4px solid ' + severityColor + ';">';
+        var severityColor = 'var(--basir-syr-charcoal)';
+        if (severity === 'CRITICAL') severityColor = 'var(--basir-severity-critical)';
+        else if (severity === 'HIGH') severityColor = 'var(--basir-severity-high)';
+        else if (severity === 'MEDIUM') severityColor = 'var(--basir-severity-elevated)';
+        else if (severity === 'LOW') severityColor = 'var(--basir-severity-normal)';
+        html += '<div class="brief-alert-item" style="padding: 0.75rem; margin-bottom: 0.5rem; background: var(--basir-bg-card); border: 1px solid var(--basir-border); border-radius: 6px; border-left: 4px solid ' + severityColor + ';">';
         html += '<div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">';
         html += '<strong>' + escapeHtml(alert.severity || '—') + '</strong>';
-        html += '<span style="font-size: 0.85rem; color: var(--text-muted);">ID: ' + escapeHtml(alert.id || '—') + '</span>';
+        html += '<span style="font-size: 0.85rem; color: var(--basir-syr-umber);">ID: ' + escapeHtml(alert.id || '—') + '</span>';
         html += '</div>';
         html += '<div style="margin-bottom: 0.5rem;">' + escapeHtml(alert.summary || '—') + '</div>';
-        html += '<div style="font-size: 0.9rem; color: var(--accent);"><strong>التوصية:</strong> ' + escapeHtml(alert.recommendation || '—') + '</div>';
+        html += '<div style="font-size: 0.9rem; color: var(--basir-syr-forest);"><strong>التوصية:</strong> ' + escapeHtml(alert.recommendation || '—') + '</div>';
         html += '<div style="margin-top: 0.5rem; display:flex; gap:0.5rem; flex-wrap:wrap;">';
         if (alert.id) {
           html += '<button type="button" class="btn btn-xs btn-ghost" data-action="brief-trace-alert" data-alert-id="' + escapeHtml(alert.id) + '">🔍 Trace</button>';
@@ -371,10 +372,10 @@
       html += '<h4 style="margin: 0 0 0.75rem 0;">أهم الأحداث</h4>';
       for (var j = 0; j < brief.top_events.length; j++) {
         var event = brief.top_events[j];
-        html += '<div class="brief-event-item" style="padding: 0.75rem; margin-bottom: 0.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px;">';
+        html += '<div class="brief-event-item" style="padding: 0.75rem; margin-bottom: 0.5rem; background: var(--basir-bg-card); border: 1px solid var(--basir-border); border-radius: 6px;">';
         html += '<div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">';
         html += '<strong>' + escapeHtml(event.title || '—') + '</strong>';
-        html += '<span style="font-size: 0.85rem; color: var(--text-muted);">الثقة: ' + (event.confidence || 0) + '%</span>';
+        html += '<span style="font-size: 0.85rem; color: var(--basir-syr-umber);">الثقة: ' + (event.confidence || 0) + '%</span>';
         html += '</div>';
         html += '<div>' + escapeHtml(event.summary || '—') + '</div>';
         html += '<div style="margin-top: 0.5rem; display:flex; gap:0.5rem; flex-wrap:wrap;">';
@@ -390,7 +391,7 @@
     
     // Recommended Actions
     if (brief.recommended_actions && brief.recommended_actions.length > 0) {
-      html += '<div style="margin-bottom: 1.5rem; padding: 1rem; background: var(--bg-secondary); border-radius: 6px;">';
+      html += '<div style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(var(--basir-syr-wheat-rgb), 0.14); border-radius: 6px;">';
       html += '<h4 style="margin: 0 0 0.75rem 0;">الإجراءات الموصى بها</h4>';
       html += '<ul style="margin: 0; padding-right: 1.5rem;">';
       for (var k = 0; k < brief.recommended_actions.length; k++) {
@@ -401,7 +402,7 @@
     }
     
     // Confidence Assessment
-    html += '<div style="padding: 0.75rem; background: var(--bg-secondary); border-radius: 6px; font-size: 0.9rem;">';
+    html += '<div style="padding: 0.75rem; background: rgba(var(--basir-syr-wheat-rgb), 0.14); border-radius: 6px; font-size: 0.9rem;">';
     html += '<strong>تقييم الثقة:</strong> ' + escapeHtml(brief.confidence_assessment || '—');
     html += '</div>';
     
@@ -502,3 +503,4 @@
     }, 300);
   }
 })();
+

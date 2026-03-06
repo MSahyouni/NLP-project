@@ -46,7 +46,8 @@
     if (nav) {
       nav.addEventListener('click', function (e) {
         var t = e.target;
-        if (t && t.classList && t.classList.contains('nav-item')) {
+        var navItem = t && t.closest ? t.closest('.nav-item') : null;
+        if (navItem) {
           setSidebarOpen(false);
         }
       });

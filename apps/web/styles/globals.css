@@ -13,13 +13,11 @@ html {
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: #0f172a;
-  color: #e2e8f0;
+  background: #e8e4d9;
+  color: #2b241c;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -27,5 +25,400 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+:root {
+  --basir-syr-forest: #1f5a45;
+  --basir-syr-wheat: #c6a15b;
+  --basir-syr-umber: #5a4a3c;
+  --basir-syr-charcoal: #2d3033;
+  --basir-syr-cream: #f7f2e8;
+  --basir-syr-sand: #e7dfcf;
+  --basir-syr-forest-rgb: 31, 90, 69;
+  --basir-syr-wheat-rgb: 198, 161, 91;
+  --basir-syr-umber-rgb: 90, 74, 60;
+  --basir-syr-charcoal-rgb: 45, 48, 51;
+  --basir-status-ok-bg: rgba(46, 125, 50, 0.12);
+  --basir-status-ok-fg: #1d5a32;
+  --basir-status-ok-border: rgba(46, 125, 50, 0.35);
+  --basir-status-loading-bg: rgba(199, 119, 0, 0.14);
+  --basir-status-loading-fg: #7b5c2c;
+  --basir-status-loading-border: rgba(199, 119, 0, 0.36);
+  --basir-status-error-fg: #b63a3a;
+  --basir-severity-critical: #c62828;
+  --basir-severity-high: #8c5e2a;
+  --basir-severity-elevated: #b08d4f;
+  --basir-severity-normal: #2f6b3f;
+  --basir-radius: 16px;
+  --basir-radius-sm: 10px;
+  --basir-border: rgba(185, 167, 121, 0.4);
+  --basir-bg-card: rgba(255, 255, 255, 0.95);
+  --basir-bg-soft: rgba(185, 167, 121, 0.12);
+  --basir-text: #2b241c;
+  --basir-text-soft: #645947;
+  --basir-accent: #428177;
+  --basir-accent-dark: #054239;
+  --basir-bg-main: #e8e4d9;
+  --basir-shadow-md: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.basir-modern-page {
+  min-height: 100vh;
+  padding: 20px;
+  background: var(--basir-bg-main) !important;
+  color: var(--basir-text) !important;
+}
+
+.basir-modern-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  background: var(--basir-bg-card) !important;
+  border: 1px solid var(--basir-border) !important;
+  border-radius: var(--basir-radius) !important;
+  padding: 20px;
+  box-shadow: var(--basir-shadow-md);
+}
+
+.basir-modern-hero {
+  margin-bottom: 12px;
+}
+
+.basir-modern-eyebrow {
+  display: inline-block;
+  background: var(--basir-bg-soft) !important;
+  border: 1px solid var(--basir-border) !important;
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 11px;
+  margin-bottom: 8px;
+  color: #5d4f40;
+}
+
+.basir-modern-shell h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  color: var(--basir-text);
+}
+
+.basir-modern-shell .hero p,
+.basir-modern-shell .subline,
+.basir-modern-shell .muted {
+  color: var(--basir-text-soft) !important;
+}
+
+/* Precision pass: enforce one rhythm across all modern pages */
+.basir-modern-shell .hero {
+  margin-bottom: 14px !important;
+}
+
+.basir-modern-shell .hero h1 {
+  font-size: clamp(1.55rem, 0.8vw + 1.25rem, 1.95rem) !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0 !important;
+}
+
+.basir-modern-shell .hero p {
+  margin-top: 6px !important;
+  font-size: 0.95rem !important;
+  line-height: 1.5 !important;
+}
+
+.basir-modern-shell .toolbar,
+.basir-modern-shell .controls,
+.basir-modern-shell .snapshot-panel,
+.basir-modern-shell .input-panel,
+.basir-modern-shell .result-panel,
+.basir-modern-shell .history-panel,
+.basir-modern-shell .editor,
+.basir-modern-shell .result,
+.basir-modern-shell .kpi-card,
+.basir-modern-shell .panel {
+  border: 1px solid var(--basir-border) !important;
+  border-radius: 12px !important;
+  background: var(--basir-bg-card) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+}
+
+.basir-modern-shell .toolbar,
+.basir-modern-shell .controls {
+  background: var(--basir-bg-soft) !important;
+  padding: 10px !important;
+  margin-bottom: 12px !important;
+  gap: 8px !important;
+}
+
+.basir-modern-shell .cards-grid,
+.basir-modern-shell .kpis,
+.basir-modern-shell .action-grid,
+.basir-modern-shell .chip-wrap,
+.basir-modern-shell .source-grid,
+.basir-modern-shell .legend,
+.basir-modern-shell .map-filter-row,
+.basir-modern-shell .country-search-row {
+  gap: 10px !important;
+}
+
+.basir-modern-shell .panel,
+.basir-modern-shell .kpi-card,
+.basir-modern-shell .snapshot-panel,
+.basir-modern-shell .input-panel,
+.basir-modern-shell .editor,
+.basir-modern-shell .result,
+.basir-modern-shell .result-panel,
+.basir-modern-shell .history-panel {
+  padding: 12px !important;
+}
+
+.basir-modern-shell .panel h2,
+.basir-modern-shell .result h2,
+.basir-modern-shell .result-panel h2,
+.basir-modern-shell .history-head h2 {
+  font-size: 1rem !important;
+  margin: 0 0 8px !important;
+}
+
+.basir-modern-shell input,
+.basir-modern-shell select,
+.basir-modern-shell textarea,
+.basir-modern-shell button {
+  font-family: inherit !important;
+}
+
+.basir-modern-shell input,
+.basir-modern-shell select,
+.basir-modern-shell textarea {
+  border: 1px solid #bfaf96 !important;
+  border-radius: 10px !important;
+  background: #fffefb !important;
+  color: var(--basir-text) !important;
+  font-size: 0.93rem !important;
+}
+
+.basir-modern-shell .chip,
+.basir-modern-shell .lvl-pill,
+.basir-modern-shell .legend-item,
+.basir-modern-shell .status {
+  font-size: 11px !important;
+}
+
+.basir-modern-shell .status {
+  margin-inline-start: auto !important;
+  background: #d8efe2 !important;
+  color: #1e5f3d !important;
+  border: 1px solid #a7cfb6 !important;
+  border-radius: 999px !important;
+  padding: 4px 10px !important;
+  font-weight: 800 !important;
+}
+
+.basir-modern-shell .status.loading {
+  background: #f6e9ce !important;
+  color: #855402 !important;
+  border-color: #e3c68e !important;
+}
+
+.basir-modern-shell .error,
+.basir-modern-shell .error-inline {
+  color: #8f2020 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+.basir-modern-shell .entry,
+.basir-modern-shell .source-card {
+  border: 1px solid rgba(185, 167, 121, 0.35) !important;
+  border-radius: 10px !important;
+  background: #fffdf9 !important;
+}
+
+.basir-modern-shell .entry {
+  padding: 10px !important;
+  margin-bottom: 8px !important;
+}
+
+.basir-modern-shell .source-card {
+  padding: 8px !important;
+  font-size: 12px !important;
+  color: #594e3f !important;
+}
+
+.basir-modern-shell pre,
+.basir-modern-shell code {
+  font-family: 'Cascadia Code', Consolas, monospace !important;
+}
+
+.basir-modern-shell pre {
+  margin-top: 8px !important;
+  background: #181a1f !important;
+  color: #eef1f5 !important;
+  border-radius: 8px !important;
+  padding: 10px !important;
+  overflow: auto !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+}
+
+.basir-modern-shell .row-item,
+.basir-modern-shell .stack-item,
+.basir-modern-shell .metric-line,
+.basir-modern-shell .snapshot-note,
+.basir-modern-shell .updated,
+.basir-modern-shell .empty-note {
+  line-height: 1.45 !important;
+}
+
+/* Dashboard compatibility layer for modern pages */
+.basir-modern-shell .card {
+  border: 1px solid var(--basir-border) !important;
+  border-radius: 12px !important;
+  background: var(--basir-bg-card) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+}
+
+.basir-modern-shell .btn {
+  padding: 0.55rem 1rem !important;
+  border: 1px solid var(--basir-border) !important;
+  border-radius: var(--basir-radius-sm) !important;
+  background: #fff !important;
+  color: var(--basir-text) !important;
+  cursor: pointer !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  transition: all 0.15s ease !important;
+}
+
+.basir-modern-shell .btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.basir-modern-shell .btn-primary {
+  border-color: var(--basir-accent) !important;
+  background: rgba(66, 129, 119, 0.12) !important;
+  color: var(--basir-accent-dark) !important;
+}
+
+.basir-modern-shell .btn-ghost {
+  background: transparent !important;
+}
+
+.basir-modern-shell .empty-msg {
+  color: var(--basir-text-soft) !important;
+  font-size: 0.92rem !important;
+}
+
+.basir-modern-shell .loading {
+  color: var(--basir-text-soft) !important;
+  font-size: 0.9rem !important;
+}
+
+.basir-modern-shell .loading-long {
+  color: var(--basir-text-soft) !important;
+  font-size: 0.9rem !important;
+  padding: 0.75rem 0 !important;
+}
+
+.basir-modern-shell .btn-sm {
+  padding: 0.45rem 0.8rem !important;
+  font-size: 0.82rem !important;
+}
+
+.basir-modern-shell .btn-xs {
+  padding: 0.3rem 0.55rem !important;
+  font-size: 0.75rem !important;
+}
+
+.basir-modern-shell .clickable {
+  cursor: pointer;
+}
+
+.basir-modern-shell .list-error-box {
+  border: 1px solid rgba(143, 32, 32, 0.35) !important;
+  border-radius: 10px !important;
+  background: rgba(143, 32, 32, 0.06) !important;
+  padding: 0.7rem !important;
+}
+
+.basir-modern-shell .list-error-msg {
+  color: #8f2020 !important;
+  font-size: 0.9rem !important;
+}
+
+.basir-panel {
+  background: var(--basir-bg-card);
+  border: 1px solid var(--basir-border);
+  border-radius: var(--basir-radius-sm);
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.basir-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 1rem;
+  background: var(--basir-bg-soft);
+  border: 1px solid var(--basir-border);
+  border-radius: var(--basir-radius-sm);
+}
+
+.basir-btn {
+  padding: 0.6rem 1.25rem;
+  border: 1px solid var(--basir-border);
+  border-radius: var(--basir-radius-sm);
+  background: #fff;
+  color: var(--basir-text);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.basir-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.basir-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.basir-btn-primary {
+  border-color: var(--basir-accent);
+  background: rgba(66, 129, 119, 0.12);
+  color: var(--basir-accent-dark);
+}
+
+.basir-btn-primary:hover:not(:disabled) {
+  background: rgba(66, 129, 119, 0.18);
+}
+
+.basir-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+.basir-btn-ghost:hover:not(:disabled) {
+  background: rgba(66, 129, 119, 0.1);
+}
+
+.basir-btn-danger {
+  border-color: #8f2020;
+  color: #8f2020;
+  background: rgba(143, 32, 32, 0.08);
+}
+
+@media (max-width: 700px) {
+  .basir-modern-page {
+    padding: 10px;
+  }
+
+  .basir-modern-shell {
+    padding: 12px;
+  }
+
+  .basir-modern-shell .status {
+    margin-inline-start: 0 !important;
   }
 }

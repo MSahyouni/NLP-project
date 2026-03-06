@@ -386,6 +386,13 @@ try:
 except ImportError:
     pass
 
+# Sprint Intelligence APIs (signals, freshness, digest, briefs, explainability)
+try:
+    from api.routes import intel
+    app.include_router(intel.router)
+except ImportError:
+    pass
+
 # Geo features are disabled
 
 # --------------------------------------------------

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Basir-OSINT — التنبيهات
  * أهم شاشة للمحلل: Why-Explanation + Region + Severity + Status
  */
@@ -127,7 +127,7 @@
         '</div>' +
       '</div>' +
       '<div class="alert-explanation">' + escapeHtml(explanation) + '</div>' +
-      '<div class="alert-ai-explanation" id="ai-explanation-' + escapeHtml(alertId) + '" style="display: none; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border);">' +
+      '<div class="alert-ai-explanation" id="ai-explanation-' + escapeHtml(alertId) + '" style="display: none; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--basir-border);">' +
         '<div id="ai-explanation-content-' + escapeHtml(alertId) + '"></div>' +
       '</div>' +
       '<div class="alert-meta">' +
@@ -244,7 +244,7 @@
       }
 
       // ترتيب حسب الخطورة والوقت (CRITICAL > HIGH > MEDIUM > LOW)
-      var severityOrder = { 'CRITICAL': 5, 'HIGH': 4, 'MEDIUM': 3, 'LOW': 2, 'LOW': 1 };
+      var severityOrder = { 'CRITICAL': 4, 'HIGH': 3, 'MEDIUM': 2, 'LOW': 1 };
       alerts.sort(function (a, b) {
         var aSev = severityOrder[String(a.severity).toUpperCase()] || 0;
         var bSev = severityOrder[String(b.severity).toUpperCase()] || 0;
@@ -366,6 +366,8 @@
         var origin = card.getAttribute('data-origin') || '';
         var alertType = card.getAttribute('data-alert-type') || '';
         var ctx = alertsContext[String(alertId)] || {};
+        var fallbackExplanationEl = card.querySelector('.alert-explanation');
+        var fallbackExplanation = fallbackExplanationEl ? fallbackExplanationEl.textContent : '';
         
         e.stopPropagation();
         
@@ -453,7 +455,7 @@
               if (title && title.trim()) {
                 var newCaseId = window.createCase ? window.createCase(title.trim()) : null;
                 if (newCaseId && window.addToCase) {
-                  window.addToCase(newCaseId, 'alert', alertId, { message: explanation });
+                  window.addToCase(newCaseId, 'alert', alertId, { message: fallbackExplanation });
                 }
               }
             }
@@ -469,7 +471,7 @@
             if (selectedIndex >= 0 && selectedIndex < caseIds.length) {
               var selectedCaseId = caseIds[selectedIndex];
               if (window.addToCase) {
-                window.addToCase(selectedCaseId, 'alert', alertId, { message: explanation });
+                window.addToCase(selectedCaseId, 'alert', alertId, { message: fallbackExplanation });
               }
             }
           }
@@ -499,7 +501,7 @@
           
           // إظهار loading
           explanationEl.style.display = 'block';
-          contentEl.innerHTML = '<div style="color: var(--text-muted); font-size: 0.9rem;">جاري تحميل التفسير...</div>';
+          contentEl.innerHTML = '<div style="color: var(--basir-syr-umber); font-size: 0.9rem;">جاري تحميل التفسير...</div>';
           btn.textContent = '⏳ جاري...';
           
           // لا يوجد endpoint ثابت لـ alerts، لذلك نعرض تفسيراً من context (أفضل من 404)
@@ -510,7 +512,7 @@
               btn.textContent = '🤖 إخفاء التفسير';
               return;
             }
-            contentEl.innerHTML = '<div style="color: var(--text-muted); font-size: 0.9rem;">لا يوجد تفسير AI متاح لهذا العنصر.</div>';
+            contentEl.innerHTML = '<div style="color: var(--basir-syr-umber); font-size: 0.9rem;">لا يوجد تفسير AI متاح لهذا العنصر.</div>';
             btn.textContent = '🤖 إخفاء التفسير';
             return;
           }
@@ -520,7 +522,7 @@
             return;
           }
           // fallback: استخدم نص التنبيه الموجود فقط
-          contentEl.innerHTML = '<div style="color: var(--text-muted); font-size: 0.9rem;">' + escapeHtml(card.querySelector('.alert-explanation') ? card.querySelector('.alert-explanation').textContent : '') + '</div>';
+          contentEl.innerHTML = '<div style="color: var(--basir-syr-umber); font-size: 0.9rem;">' + escapeHtml(card.querySelector('.alert-explanation') ? card.querySelector('.alert-explanation').textContent : '') + '</div>';
           btn.textContent = '🤖 إخفاء التفسير';
         }
       });
@@ -573,7 +575,7 @@
     }
     
     if (explanation.next_questions && explanation.next_questions.length > 0) {
-      html += '<div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border);"><strong>أسئلة للتحقيق:</strong><ul style="margin: 0.25rem 0 0 1.5rem; padding: 0;">';
+      html += '<div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--basir-border);"><strong>أسئلة للتحقيق:</strong><ul style="margin: 0.25rem 0 0 1.5rem; padding: 0;">';
       for (var l = 0; l < explanation.next_questions.length; l++) {
         html += '<li>' + escapeHtml(explanation.next_questions[l]) + '</li>';
       }
@@ -581,7 +583,7 @@
     }
     
     if (explanation.confidence !== undefined && explanation.confidence !== null) {
-      html += '<div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--text-muted);">' +
+      html += '<div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--basir-border); font-size: 0.85rem; color: var(--basir-syr-umber);">' +
         'مستوى الثقة: <strong>' + (explanation.confidence || 0) + '%</strong>' +
         (explainedAt ? ' | تاريخ التحليل: ' + new Date(explainedAt).toLocaleString('ar-SA') : '') +
       '</div>';
@@ -591,3 +593,4 @@
     container.innerHTML = html;
   }
 })();
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Basir-OSINT — المستندات
  * بحث متقدم، فلاتر، جلب أخبار (RSS)، حفظ تفضيلات
  */
@@ -383,7 +383,7 @@
     totalCount = data ? (data.total_count != null ? data.total_count : (data.total != null ? data.total : 0)) : 0;
 
     if (docs.length === 0) {
-      listEl.innerHTML = '<p class="empty-msg">لا توجد مستندات.</p><p class="empty-msg" style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-muted);">استخدم زر «جلب أخبار» أعلاه لجلب مستندات من RSS.</p>';
+      listEl.innerHTML = '<p class="empty-msg">لا توجد مستندات.</p><p class="empty-msg" style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--basir-syr-umber);">استخدم زر «جلب أخبار» أعلاه لجلب مستندات من RSS.</p>';
       return;
     }
 
@@ -771,8 +771,8 @@
         html += '<div class="card" style="padding: 0.75rem;">';
         html += '<div style="display: flex; justify-content: space-between; gap: 0.75rem; align-items: flex-start; flex-wrap: wrap;">';
         html += '<div style="flex: 1; min-width: 220px;">';
-        html += '<div><strong>' + escapeHtml(name) + '</strong> <span style="color: var(--text-muted); font-size: 0.85rem;">' + escapeHtml(t) + '</span></div>';
-        html += '<div style="margin-top: 0.25rem; color: var(--text-muted); font-size: 0.9rem;">';
+        html += '<div><strong>' + escapeHtml(name) + '</strong> <span style="color: var(--basir-syr-umber); font-size: 0.85rem;">' + escapeHtml(t) + '</span></div>';
+        html += '<div style="margin-top: 0.25rem; color: var(--basir-syr-umber); font-size: 0.9rem;">';
         html += 'Mention: <span style="color: var(--text);">' + escapeHtml(it.span_text || '') + '</span>';
         html += ' <span style="margin-right: 0.5rem;">(' + escapeHtml(String(it.start_offset || 0)) + '-' + escapeHtml(String(it.end_offset || 0)) + ')</span>';
         html += '</div>';
@@ -980,7 +980,7 @@
               var cachedBadge = result.cached ? '<span class="badge badge-info" style="font-size: 0.75rem; margin-right: 0.5rem;">Cached</span>' : '';
               var traceabilityHtml = '';
               if (result.traceability) {
-                traceabilityHtml = '<div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--border);">';
+                traceabilityHtml = '<div style="font-size: 0.75rem; color: var(--basir-syr-umber); margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--basir-border);">';
                 traceabilityHtml += '<strong>Traceability:</strong> ';
                 traceabilityHtml += 'Model: ' + escapeHtml(result.traceability.model || '—') + ' | ';
                 if (result.traceability.prompt_name) {
@@ -1015,7 +1015,7 @@
 
                 // التحقق من fallback
                 if (aiData.fallback) {
-                  summaryHtml += '<div style="padding: 0.5rem; background: #fef3c7; border-radius: 4px; margin-bottom: 0.5rem; font-size: 0.85rem; color: #92400e;">⚠️ تم استخدام ملخص تلقائي (الذكاء الاصطناعي غير متاح)</div>';
+                  summaryHtml += '<div style="padding: 0.5rem; background: var(--basir-status-loading-bg); border: 1px solid var(--basir-status-loading-border); border-radius: 4px; margin-bottom: 0.5rem; font-size: 0.85rem; color: var(--basir-status-loading-fg);">⚠️ تم استخدام ملخص تلقائي (الذكاء الاصطناعي غير متاح)</div>';
                 }
 
                 if (aiData.summary) {
@@ -1026,7 +1026,7 @@
                 }
                 if (aiData.confidence != null) {
                   var conf = Math.round((typeof aiData.confidence === 'number' ? aiData.confidence : 0) * 100);
-                  summaryHtml += '<div style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-muted);">نسبة الثقة: ' + conf + '%</div>';
+                  summaryHtml += '<div style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--basir-syr-umber);">نسبة الثقة: ' + conf + '%</div>';
                 }
                 aiResult.innerHTML = summaryHtml || '<p>لا توجد نتائج</p>';
               }
@@ -1050,7 +1050,7 @@
                   errorMsg = 'حدث خطأ في الخادم. يرجى المحاولة لاحقاً.';
                 }
 
-                aiResult.innerHTML = '<div style="color: var(--error);"><strong>خطأ:</strong><p>' + escapeHtml(errorMsg) + '</p></div>';
+                aiResult.innerHTML = '<div style="color: var(--basir-status-error-fg);"><strong>خطأ:</strong><p>' + escapeHtml(errorMsg) + '</p></div>';
               }
               if (aiSummarizeBtn) {
                 aiSummarizeBtn.disabled = false;
@@ -1143,11 +1143,11 @@
       var tag = docTags[i];
       var chip = document.createElement('span');
       chip.className = 'tag-chip';
-      chip.style.cssText = 'display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0.5rem; background: var(--bg-secondary); border-radius: 12px; font-size: 0.85rem;';
+      chip.style.cssText = 'display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0.5rem; background: rgba(var(--basir-syr-wheat-rgb), 0.14); border-radius: 12px; font-size: 0.85rem;';
       chip.innerHTML = '<span>' + escapeHtml(tag) + '</span>';
       var removeBtn = document.createElement('button');
       removeBtn.textContent = '×';
-      removeBtn.style.cssText = 'background: none; border: none; cursor: pointer; font-size: 1.2em; color: var(--text-muted); padding: 0; margin-right: 0.25rem;';
+      removeBtn.style.cssText = 'background: none; border: none; cursor: pointer; font-size: 1.2em; color: var(--basir-syr-umber); padding: 0; margin-right: 0.25rem;';
       removeBtn.onclick = function(t) {
         return function() {
           removeTag(docId, t);
@@ -1286,7 +1286,7 @@
       html += '<div>';
       html += '<div><strong>' + escapeHtml(item.title || 'حدث') + '</strong></div>';
       if (item.description) {
-        html += '<div style="color: var(--text-muted); font-size: 0.85rem;">' + escapeHtml(item.description.slice(0, 80)) + '</div>';
+        html += '<div style="color: var(--basir-syr-umber); font-size: 0.85rem;">' + escapeHtml(item.description.slice(0, 80)) + '</div>';
       }
       html += '</div>';
       html += '<button type="button" class="btn btn-sm" data-event-id="' + escapeHtml(item.id || '') + '">ربط</button>';
@@ -1550,9 +1550,9 @@
       return;
     }
     
-    var html = '<div class="suggestions-header" style="padding: 0.5rem; font-size: 0.85rem; color: var(--text-muted); border-bottom: 1px solid var(--border);">البحوث الأخيرة</div>';
+    var html = '<div class="suggestions-header" style="padding: 0.5rem; font-size: 0.85rem; color: var(--basir-syr-umber); border-bottom: 1px solid var(--basir-border);">البحوث الأخيرة</div>';
     for (var i = 0; i < history.length; i++) {
-      html += '<div class="suggestion-item" data-kind="recent" data-value="' + escapeHtml(history[i]) + '" style="padding: 0.75rem; cursor: pointer; border-bottom: 1px solid var(--border);">';
+      html += '<div class="suggestion-item" data-kind="recent" data-value="' + escapeHtml(history[i]) + '" style="padding: 0.75rem; cursor: pointer; border-bottom: 1px solid var(--basir-border);">';
       html += '<span style="margin-left: 0.5rem;">🕐</span> ' + escapeHtml(history[i]);
       html += '</div>';
     }
@@ -1575,9 +1575,9 @@
     });
     
     if (matching.length > 0) {
-      html += '<div class="suggestions-header" style="padding: 0.5rem; font-size: 0.85rem; color: var(--text-muted); border-bottom: 1px solid var(--border);">اقتراحات</div>';
+      html += '<div class="suggestions-header" style="padding: 0.5rem; font-size: 0.85rem; color: var(--basir-syr-umber); border-bottom: 1px solid var(--basir-border);">اقتراحات</div>';
       for (var i = 0; i < Math.min(matching.length, 5); i++) {
-        html += '<div class="suggestion-item" data-kind="suggestion" data-value="' + escapeHtml(matching[i]) + '" style="padding: 0.75rem; cursor: pointer; border-bottom: 1px solid var(--border);">';
+        html += '<div class="suggestion-item" data-kind="suggestion" data-value="' + escapeHtml(matching[i]) + '" style="padding: 0.75rem; cursor: pointer; border-bottom: 1px solid var(--basir-border);">';
         html += '<span style="margin-left: 0.5rem;">🔍</span> ' + escapeHtml(matching[i]);
         html += '</div>';
       }
@@ -1589,10 +1589,10 @@
         return s.toLowerCase().indexOf(query.toLowerCase()) > -1;
       });
       if (sourceMatches.length > 0) {
-        if (html) html += '<div class="suggestions-header" style="padding: 0.5rem; font-size: 0.85rem; color: var(--text-muted); border-bottom: 1px solid var(--border); margin-top: 0.5rem;">المصادر</div>';
+        if (html) html += '<div class="suggestions-header" style="padding: 0.5rem; font-size: 0.85rem; color: var(--basir-syr-umber); border-bottom: 1px solid var(--basir-border); margin-top: 0.5rem;">المصادر</div>';
         for (var j = 0; j < Math.min(sourceMatches.length, 3); j++) {
           var srcVal = escapeHtml(sourceMatches[j]).replace(/"/g, '&quot;');
-          html += '<div class="suggestion-item" data-kind="source" data-value="' + srcVal + '" style="padding: 0.75rem; cursor: pointer; border-bottom: 1px solid var(--border);">';
+          html += '<div class="suggestion-item" data-kind="source" data-value="' + srcVal + '" style="padding: 0.75rem; cursor: pointer; border-bottom: 1px solid var(--basir-border);">';
           html += '<span style="margin-left: 0.5rem;">📰</span> ' + escapeHtml(sourceMatches[j]);
           html += '</div>';
         }
@@ -1612,7 +1612,7 @@
     if (!container) return;
     
     var html = '<div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; width: 100%;">';
-    html += '<span style="font-size: 0.85rem; color: var(--text-muted);">فلتر سريع:</span>';
+    html += '<span style="font-size: 0.85rem; color: var(--basir-syr-umber);">فلتر سريع:</span>';
     
     var yesterday = new Date();
     yesterday.setDate(yesterday.getDate() - 1);
@@ -1964,3 +1964,4 @@
   // جعل openDocumentModal متاحة عالمياً للاستخدام من events.js و map.js
   window.openDocumentModal = openDocumentModal;
 })();
+

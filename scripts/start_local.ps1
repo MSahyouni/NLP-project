@@ -43,6 +43,20 @@ function Test-UrlHealthy([string]$url) {
     }
 }
 
+function Test-ApiHealthy([string]$HostName, [int]$PortNumber) {
+    $base = "http://$HostName`:$PortNumber"
+
+    # Primary signal: dedicated health endpoint
+    if (Test-UrlHealthy "$base/health") { return $true }
+
+    # Fallbacks: some local configs may disable docs or load it slowly.
+    # Root should still be available if FastAPI is serving.
+    if (Test-UrlHealthy "$base/") { return $true }
+    if (Test-UrlHealthy "$base/docs") { return $true }
+
+    return $false
+}
+
 function Test-PortOpen([string]$HostName, [int]$PortNumber) {
     $client = New-Object System.Net.Sockets.TcpClient
     try {
@@ -145,7 +159,7 @@ Write-Host "[0/6] Bootstrapping local environment ..."
 Ensure-PythonEnvironment
 Ensure-WebDependencies
 
-$apiAlreadyUp = (Test-UrlHealthy "http://$ProbeHost`:$ApiPort/health") -and (Test-UrlHealthy "http://$ProbeHost`:$ApiPort/docs")
+$apiAlreadyUp = Test-ApiHealthy -HostName $ProbeHost -PortNumber $ApiPort
 $webAlreadyUp = Test-UrlHealthy "http://${ProbeHost}:$WebPort"
 $apiPidFile = Join-Path $runtimeDir "api.pid"
 $webPidFile = Join-Path $runtimeDir "web.pid"
@@ -161,6 +175,11 @@ if ($apiAlreadyUp) {
     } else {
         Write-Host "[1/6] Starting API on http://$ApiHost`:$ApiPort ..."
     }
+
+    # Avoid stale diagnostics from previous runs.
+    Set-Content -Path $apiLogFile -Value ""
+    Set-Content -Path $apiErrLogFile -Value ""
+
     $apiProc = Start-Process -FilePath $venvPython `
         -ArgumentList "-m uvicorn app.main:app --app-dir `"$apiDir`" --host $ApiHost --port $ApiPort" `
         -WorkingDirectory $root `
@@ -182,6 +201,11 @@ if ($webAlreadyUp) {
     } else {
         Write-Host "[2/6] Starting Web on http://127.0.0.1:$WebPort ..."
     }
+
+    # Avoid stale diagnostics from previous runs.
+    Set-Content -Path $webLogFile -Value ""
+    Set-Content -Path $webErrLogFile -Value ""
+
     $webProc = Start-Process -FilePath "cmd.exe" `
         -ArgumentList "/c npm run dev -- -p $WebPort" `
         -WorkingDirectory $webDir `
@@ -203,7 +227,7 @@ $webStableCount = 0
 $requiredStableChecks = 2
 
 while ((Get-Date) -lt $deadline) {
-    $apiNow = (Test-UrlHealthy "http://$ProbeHost`:$ApiPort/health") -and (Test-UrlHealthy "http://$ProbeHost`:$ApiPort/docs")
+    $apiNow = Test-ApiHealthy -HostName $ProbeHost -PortNumber $ApiPort
     $webNow = Test-UrlHealthy "http://${ProbeHost}:$WebPort"
 
     if ($apiNow) { $apiStableCount++ } else { $apiStableCount = 0 }
@@ -223,12 +247,13 @@ while ((Get-Date) -lt $deadline) {
 
 if (-not ($apiOk -and $webOk)) {
     $apiHealthNow = Test-UrlHealthy "http://$ProbeHost`:$ApiPort/health"
+    $apiRootNow = Test-UrlHealthy "http://$ProbeHost`:$ApiPort/"
     $apiDocsNow = Test-UrlHealthy "http://$ProbeHost`:$ApiPort/docs"
     $webNow = Test-UrlHealthy "http://${ProbeHost}:$WebPort"
 
     Write-Host "[debug] ProbeHost=$ProbeHost ApiHost=$ApiHost ApiPort=$ApiPort WebPort=$WebPort"
     Write-Host "[debug] Stable counts: API=$apiStableCount/$requiredStableChecks WEB=$webStableCount/$requiredStableChecks"
-    Write-Host "[debug] Immediate probes: /health=$apiHealthNow /docs=$apiDocsNow /=$webNow"
+    Write-Host "[debug] Immediate probes: api(/health=$apiHealthNow /=$apiRootNow /docs=$apiDocsNow) web(/=$webNow)"
 
     if (Test-Path $apiErrLogFile) {
         Write-Host "[debug] Last API stderr lines:"

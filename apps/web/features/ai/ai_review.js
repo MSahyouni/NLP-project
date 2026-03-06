@@ -6,6 +6,10 @@
 
   var currentQueue = [];
   var selectedOutputId = null;
+  var BADGE_OK_STYLE = ' style="background: var(--basir-status-ok-bg); color: var(--basir-status-ok-fg); border: 1px solid var(--basir-status-ok-border);"';
+  var BADGE_WARN_STYLE = ' style="background: var(--basir-status-loading-bg); color: var(--basir-status-loading-fg); border: 1px solid var(--basir-status-loading-border);"';
+  var BADGE_ERROR_STYLE = ' style="background: rgba(var(--basir-syr-charcoal-rgb), 0.08); color: var(--basir-status-error-fg); border: 1px solid rgba(var(--basir-syr-charcoal-rgb), 0.22);"';
+  var BADGE_INFO_STYLE = ' style="background: rgba(var(--basir-syr-forest-rgb), 0.08); color: var(--basir-syr-forest); border: 1px solid rgba(var(--basir-syr-forest-rgb), 0.26);"';
 
   /**
    * تحميل قائمة المراجعة
@@ -126,16 +130,16 @@
     queue.forEach(function (item) {
       var statusBadge = '';
       if (item.status === 'degraded') {
-        statusBadge = '<span class="badge badge-warning">Fallback</span>';
+        statusBadge = '<span class="badge badge-warning"' + BADGE_WARN_STYLE + '>Fallback</span>';
       } else if (item.status === 'failed') {
-        statusBadge = '<span class="badge badge-error">Failed</span>';
+        statusBadge = '<span class="badge badge-error"' + BADGE_ERROR_STYLE + '>Failed</span>';
       } else {
-        statusBadge = '<span class="badge badge-success">Active</span>';
+        statusBadge = '<span class="badge badge-success"' + BADGE_OK_STYLE + '>Active</span>';
       }
 
       var lockedBadge = '';
       if (item.locked_by) {
-        lockedBadge = '<span class="badge badge-info">مقفل</span>';
+        lockedBadge = '<span class="badge badge-info"' + BADGE_INFO_STYLE + '>مقفل</span>';
       }
 
       var confidenceDisplay = item.confidence !== null && item.confidence !== undefined 
@@ -221,11 +225,11 @@
     var outputJson = output.output_json || {};
     var statusBadge = '';
     if (output.status === 'degraded') {
-      statusBadge = '<span class="badge badge-warning">Fallback Mode</span>';
+      statusBadge = '<span class="badge badge-warning"' + BADGE_WARN_STYLE + '>Fallback Mode</span>';
     } else if (output.status === 'failed') {
-      statusBadge = '<span class="badge badge-error">Failed</span>';
+      statusBadge = '<span class="badge badge-error"' + BADGE_ERROR_STYLE + '>Failed</span>';
     } else {
-      statusBadge = '<span class="badge badge-success">Active</span>';
+      statusBadge = '<span class="badge badge-success"' + BADGE_OK_STYLE + '>Active</span>';
     }
 
     function hostFromUrl(u) {

@@ -129,7 +129,7 @@
       meta.style.display = 'flex';
       meta.style.justifyContent = 'space-between';
       meta.style.gap = '0.75rem';
-      meta.style.color = 'var(--text-muted)';
+      meta.style.color = 'var(--basir-syr-umber)';
       meta.style.fontSize = '0.85rem';
 
       var dateSpan = document.createElement('span');
@@ -155,6 +155,7 @@
       var model = meta.model || '—';
       var cached = meta.cached ? ' (cached)' : '';
       statusEl.textContent = 'Used: ' + used + ' | Range: ' + days + 'd | Model: ' + model + cached;
+      statusEl.style.color = 'var(--basir-syr-umber)';
     }
     if (answerEl) {
       var md = data && data.answer_md ? data.answer_md : '—';
@@ -186,7 +187,10 @@
     var detail = selDetail ? String(selDetail.value || 'short') : 'short';
 
     setLoading(true);
-    if (statusEl) statusEl.textContent = '⏳ جاري التحليل...';
+    if (statusEl) {
+      statusEl.textContent = '⏳ جاري التحليل...';
+      statusEl.style.color = 'var(--basir-status-loading-fg)';
+    }
     if (answerEl) answerEl.innerHTML = '';
     if (evidenceEl) evidenceEl.innerHTML = '';
 
@@ -205,7 +209,10 @@
       if (window.showToast) window.showToast('تم إنشاء الملخص', 'success');
     }).catch(function (err) {
       var msg = (err && err.message) ? err.message : 'فشل التحليل';
-      if (statusEl) statusEl.textContent = 'خطأ: ' + msg;
+      if (statusEl) {
+        statusEl.textContent = 'خطأ: ' + msg;
+        statusEl.style.color = 'var(--basir-status-error-fg)';
+      }
       if (window.showToast) window.showToast(msg, 'error');
     }).finally(function () {
       setLoading(false);

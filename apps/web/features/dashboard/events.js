@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Basir-OSINT — الأحداث
  * القلب الحقيقي: Summary, Location, Confidence, Evidence count, Status
  */
@@ -680,14 +680,14 @@
     }
     
     // إضافة قائمة المستندات المرتبطة
-    var documentsHtml = '<div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">';
+    var documentsHtml = '<div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--basir-border);">';
     documentsHtml += '<h4 style="margin-bottom: 0.5rem;">المستندات المرتبطة</h4>';
     documentsHtml += '<div id="event-related-docs-' + escapeHtml(eventId) + '" style="display: flex; flex-direction: column; gap: 0.5rem;">';
     documentsHtml += '<div class="loading">جاري التحميل…</div>';
     documentsHtml += '</div></div>';
     
     // Traceability Button
-    var traceabilityBtn = '<div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">' +
+    var traceabilityBtn = '<div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--basir-border);">' +
       '<button type="button" class="btn btn-sm btn-ghost" onclick="showTraceability(\'event\', \'' + eventId + '\')" style="display: flex; align-items: center; gap: 0.5rem;">' +
         '<span>🔍</span>' +
         '<span>Trace AI Decision</span>' +
@@ -695,9 +695,9 @@
     '</div>';
     
     // AI Summary Section (قابل للطي)
-    var aiSummaryHtml = '<div class="ai-summary-section collapsible" style="margin-top: 1.5rem; padding-top: 1rem; border-top: 2px solid var(--accent);">' +
+    var aiSummaryHtml = '<div class="ai-summary-section collapsible" style="margin-top: 1.5rem; padding-top: 1rem; border-top: 2px solid var(--basir-syr-forest);">' +
       '<div class="ai-summary-header collapsible-header" onclick="window.toggleCollapsible && window.toggleCollapsible(this)" style="cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0;">' +
-        '<h4 style="margin: 0; color: var(--accent);">🤖 ملخص AI</h4>' +
+        '<h4 style="margin: 0; color: var(--basir-syr-forest);">🤖 ملخص AI</h4>' +
         '<span class="collapsible-icon">▼</span>' +
       '</div>' +
       '<div class="ai-summary-content collapsible-content" id="ai-summary-' + eventId + '" style="display: none; margin-top: 0.75rem;">' +
@@ -706,7 +706,7 @@
     '</div>';
 
     // P2: Scenario generation section (deterministic)
-    var scenariosHtml = '<div class="scenarios-section collapsible" style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border);">' +
+    var scenariosHtml = '<div class="scenarios-section collapsible" style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--basir-border);">' +
       '<div class="collapsible-header" onclick="window.toggleCollapsible && window.toggleCollapsible(this)" style="cursor: pointer; display: flex; justify-content: space-between; align-items: center;">' +
         '<strong style="font-size: 0.95rem;">🧠 سيناريوهات</strong>' +
         '<span class="collapsible-icon">▼</span>' +
@@ -714,7 +714,7 @@
       '<div class="collapsible-content" id="event-scenarios-' + eventId + '" style="display: none; margin-top: 0.75rem;">' +
         '<div style="display:flex; gap:0.5rem; flex-wrap: wrap; align-items:center; margin-bottom: 0.75rem;">' +
           '<button type="button" class="btn btn-sm btn-primary" id="btn-generate-scenarios-' + eventId + '">توليد سيناريوهات</button>' +
-          '<span style="color: var(--text-muted); font-size: 0.85rem;">Deterministic v1</span>' +
+          '<span style="color: var(--basir-syr-umber); font-size: 0.85rem;">Deterministic v1</span>' +
         '</div>' +
         '<div id="event-scenarios-body-' + eventId + '"><div class="empty-msg">—</div></div>' +
       '</div>' +
@@ -748,12 +748,12 @@
       '<p style="white-space: pre-wrap; line-height: 1.6;">' + escapeHtml(fullContent) + '</p>' +
       documentsHtml +
       traceabilityBtn +
-      '<div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">' +
+      '<div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--basir-border);">' +
         '<button type="button" class="btn btn-sm" onclick="window.addToCase && window.addToCase(null, \'event\', \'' + eventId + '\', {title: \'' + escapeHtml(eventToShow.title || 'Event') + '\'})">+ إضافة إلى Case</button>' +
       '</div>' +
       aiSummaryHtml +
       scenariosHtml +
-      '<div class="annotations-section" style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border);">' +
+      '<div class="annotations-section" style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--basir-border);">' +
         '<h4 style="margin: 0 0 0.75rem 0;">📌 ملاحظات المحلل</h4>' +
         '<div id="annotations-container-' + eventId + '"></div>' +
       '</div>' +
@@ -787,7 +787,7 @@
               html += '<div><strong>' + escapeHtml(s.name || 'Scenario') + '</strong></div>';
               html += '<div class="badge badge-info">' + escapeHtml(String(s.likelihood || 0)) + '%</div>';
               html += '</div>';
-              if (s.where) html += '<div style="margin-top:0.25rem; color: var(--text-muted);">📍 ' + escapeHtml(s.where) + '</div>';
+              if (s.where) html += '<div style="margin-top:0.25rem; color: var(--basir-syr-umber);">📍 ' + escapeHtml(s.where) + '</div>';
               if (s.assumptions && s.assumptions.length) {
                 html += '<div style="margin-top:0.5rem;"><strong>Assumptions:</strong> ' + escapeHtml(s.assumptions.join('، ')) + '</div>';
               }
@@ -851,7 +851,7 @@
           html += '<span class="event-link-badge ' + linkType + '">' + escapeHtml(linkType) + '</span>';
         }
         if (doc.relevance_score != null) {
-          html += '<span style="color: var(--text-muted); font-size: 0.8rem;">' + Math.round(doc.relevance_score * 100) + '%</span>';
+          html += '<span style="color: var(--basir-syr-umber); font-size: 0.8rem;">' + Math.round(doc.relevance_score * 100) + '%</span>';
         }
         html += '</div>';
       }
@@ -890,14 +890,14 @@
           })
           .catch(function (err) {
             if (err.status === 404) {
-              container.innerHTML = '<div class="empty-state" style="padding: 1rem; text-align: center; color: var(--text-muted);">لا يوجد ملخص AI. <button type="button" class="btn btn-sm" onclick="generateEventSummary(\'' + eventId + '\')">توليد</button></div>';
+              container.innerHTML = '<div class="empty-state" style="padding: 1rem; text-align: center; color: var(--basir-syr-umber);">لا يوجد ملخص AI. <button type="button" class="btn btn-sm" onclick="generateEventSummary(\'' + eventId + '\')">توليد</button></div>';
             } else {
-              container.innerHTML = '<div class="error-state" style="padding: 1rem; text-align: center; color: var(--error);">خطأ في تحميل الملخص</div>';
+              container.innerHTML = '<div class="error-state" style="padding: 1rem; text-align: center; color: var(--basir-status-error-fg);">خطأ في تحميل الملخص</div>';
             }
           });
       })
       .catch(function (err) {
-        container.innerHTML = '<div class="error-state" style="padding: 1rem; text-align: center; color: var(--text-muted);">غير متوفر</div>';
+        container.innerHTML = '<div class="error-state" style="padding: 1rem; text-align: center; color: var(--basir-syr-umber);">غير متوفر</div>';
       });
   }
 
@@ -940,27 +940,27 @@
         html += '<li>' + (e.source ? escapeHtml(e.source) : 'Doc: ' + (e.doc_id || '—')) + '</li>';
       });
       if (summary.evidence.length > 5) {
-        html += '<li style="color: var(--text-muted);">... و ' + (summary.evidence.length - 5) + ' أدلة أخرى</li>';
+        html += '<li style="color: var(--basir-syr-umber);">... و ' + (summary.evidence.length - 5) + ' أدلة أخرى</li>';
       }
       html += '</ul></div>';
     }
     
     if (summary.caveats && summary.caveats.length > 0) {
-      html += '<div class="ai-summary-item" style="margin-bottom: 1rem; padding: 0.75rem; background: var(--warning-bg, #fff3cd); border-radius: 4px;"><strong>⚠️ تحذيرات:</strong><ul style="margin: 0.5rem 0 0 1.5rem; padding: 0;">';
+      html += '<div class="ai-summary-item" style="margin-bottom: 1rem; padding: 0.75rem; background: var(--basir-status-loading-bg); border: 1px solid var(--basir-status-loading-border); border-radius: 4px;"><strong>⚠️ تحذيرات:</strong><ul style="margin: 0.5rem 0 0 1.5rem; padding: 0;">';
       summary.caveats.forEach(function(c) {
         html += '<li>' + escapeHtml(c) + '</li>';
       });
       html += '</ul></div>';
     }
     
-    html += '<div class="ai-summary-meta" style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--text-muted);">' +
+    html += '<div class="ai-summary-meta" style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--basir-border); display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--basir-syr-umber);">' +
       statusBadge +
       '<span>مستوى الثقة: <strong>' + (summary.confidence || 0) + '%</strong></span>' +
       (analyzedAt ? '<span>تاريخ التحليل: ' + new Date(analyzedAt).toLocaleString('ar-SA') + '</span>' : '') +
     '</div>';
     
     // Confidence Decomposition (قابل للطي)
-    html += '<div class="confidence-decomposition" style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border);">' +
+    html += '<div class="confidence-decomposition" style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--basir-border);">' +
       '<div class="collapsible-header" onclick="window.toggleCollapsible && window.toggleCollapsible(this)" style="cursor: pointer; display: flex; justify-content: space-between; align-items: center;">' +
         '<strong style="font-size: 0.9rem;">تفكيك الثقة</strong>' +
         '<span class="collapsible-icon">▼</span>' +
@@ -996,7 +996,7 @@
         renderConfidenceDecomposition(decomp, container);
       })
       .catch(function (err) {
-        container.innerHTML = '<div class="empty-state" style="padding: 0.5rem; font-size: 0.85rem; color: var(--text-muted);">غير متوفر</div>';
+        container.innerHTML = '<div class="empty-state" style="padding: 0.5rem; font-size: 0.85rem; color: var(--basir-syr-umber);">غير متوفر</div>';
       });
   }
   
@@ -1019,18 +1019,18 @@
         else compName = key;
         
         var percentage = comp.percentage || 0;
-        var barColor = percentage >= 75 ? 'var(--success)' : percentage >= 50 ? 'var(--warning)' : 'var(--error)';
+        var barColor = percentage >= 75 ? 'var(--basir-status-ok-fg)' : percentage >= 50 ? 'var(--basir-severity-elevated)' : 'var(--basir-status-error-fg)';
         
         html += '<div class="confidence-component" style="margin-bottom: 0.75rem;">';
         html += '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">';
         html += '<span style="font-size: 0.9rem;"><strong>' + compName + ':</strong></span>';
-        html += '<span style="font-size: 0.85rem; color: var(--text-muted);">' + comp.score + '/' + comp.max + ' (' + percentage + '%)</span>';
+        html += '<span style="font-size: 0.85rem; color: var(--basir-syr-umber);">' + comp.score + '/' + comp.max + ' (' + percentage + '%)</span>';
         html += '</div>';
-        html += '<div style="height: 6px; background: var(--bg-secondary); border-radius: 3px; overflow: hidden;">';
+        html += '<div style="height: 6px; background: rgba(var(--basir-syr-wheat-rgb), 0.14); border-radius: 3px; overflow: hidden;">';
         html += '<div style="height: 100%; width: ' + percentage + '%; background: ' + barColor + '; transition: width 0.3s;"></div>';
         html += '</div>';
         if (comp.details) {
-          html += '<div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">';
+          html += '<div style="font-size: 0.75rem; color: var(--basir-syr-umber); margin-top: 0.25rem;">';
           for (var detailKey in comp.details) {
             html += '<span>' + detailKey + ': ' + comp.details[detailKey] + '</span> ';
           }
@@ -1040,7 +1040,7 @@
       }
     }
     
-    html += '<div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border); text-align: center;">';
+    html += '<div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--basir-border); text-align: center;">';
     html += '<strong style="font-size: 1.1rem;">إجمالي الثقة: ' + (decomp.total_confidence || 0) + '%</strong>';
     html += '</div>';
     
@@ -1174,7 +1174,7 @@
     if (!trace || !container) return;
 
     if (trace._fallback_message) {
-      container.innerHTML = '<div class="traceability-view"><div class="info-state" style="padding: 1rem; color: var(--text-muted);">' +
+      container.innerHTML = '<div class="traceability-view"><div class="info-state" style="padding: 1rem; color: var(--basir-syr-umber);">' +
         escapeHtml(trace._fallback_message) + '</div></div>';
       return;
     }
@@ -1242,7 +1242,7 @@
         html += '</div>';
         html += '<div class="trace-item-body">' + escapeHtml(alert.message || '—') + '</div>';
         if (alert.explanation) {
-          html += '<div class="trace-item-body" style="margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid #eef2f7;">';
+          html += '<div class="trace-item-body" style="margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--basir-border);">';
           html += '<strong>لماذا ظهر هذا التنبيه؟</strong><br>';
           html += '<div style="white-space: pre-wrap;">' + escapeHtml(String(alert.explanation)) + '</div>';
           html += '</div>';
@@ -1432,3 +1432,4 @@
     }
   };
 })();
+
