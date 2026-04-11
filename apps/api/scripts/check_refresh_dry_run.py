@@ -1,12 +1,22 @@
 """
 تشغيل جلب RSS فقط (بدون إدراج) لمعرفة كم مستند يُجلب وكم منها جديد.
-استخدام: من مجلد المشروع: python scripts/check_refresh_dry_run.py
+استخدام: من مجلد المشروع وباستخدام .venv:
+    Windows: .venv\Scripts\python apps/api/scripts/check_refresh_dry_run.py
+    Linux/macOS: .venv/bin/python apps/api/scripts/check_refresh_dry_run.py
 """
 import os
 import sys
 import time
 
 # جعل جذر المشروع في المسار
+
+API_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if API_DIR not in sys.path:
+    sys.path.insert(0, API_DIR)
+
+from scripts.venv_guard import require_venv
+
+require_venv()
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 def main():

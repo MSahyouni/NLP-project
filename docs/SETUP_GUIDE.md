@@ -3,24 +3,17 @@
 ## Requirements
 
 - Python 3.10+
-- Node.js 18+
 - Windows PowerShell (for local scripts)
 
-## Current web versions
+## Python environment policy
 
-Current values in `apps/web/package.json`:
-
-- `next`: `^15.5.10`
-- `react`: `^18.3.1`
-- `react-dom`: `^18.3.1`
-- `typescript`: `^5.0.0`
-- `eslint`: `^8.57.1`
-- `eslint-config-next`: `^15.5.10`
+- Always run inside `.venv`.
+- Do not install packages with global `pip`.
+- Use `.venv\Scripts\python` on Windows (or `.venv/bin/python` on Linux/macOS).
 
 ## Project structure
 
 - API: `apps/api`
-- Web: `apps/web`
 - Root scripts: `scripts/start_local.ps1`, `scripts/stop_local.ps1`
 
 ## First run
@@ -32,23 +25,21 @@ Current values in `apps/web/package.json`:
 ./scripts/start_local.ps1
 ```
 
-The script bootstraps virtualenv/dependencies and starts API + Web.
+The script bootstraps virtualenv/dependencies and starts API only.
 
-## Daily web commands
+Manual alternative (also venv-only):
 
 ```powershell
-cd apps/web
-npm run lint
-npm run lint:fix
-npm run type-check
-npm run build
+if (!(Test-Path .venv)) { python -m venv .venv }
+.\.venv\Scripts\python -m pip install --upgrade pip
+.\.venv\Scripts\python -m pip install -r apps/api/requirements.txt
+.\.venv\Scripts\python -m uvicorn app.main:app --app-dir apps/api --host 127.0.0.1 --port 8000
 ```
 
 ## Verify
 
 - API health: `http://127.0.0.1:8000/health`
 - Swagger docs: `http://127.0.0.1:8000/docs`
-- Web UI: `http://127.0.0.1:3000`
 
 ## Stop
 

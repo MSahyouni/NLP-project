@@ -343,7 +343,7 @@ class Settings(BaseSettings):
             if not self.JWT_SECRET_KEY or self.JWT_SECRET_KEY == "CHANGE_THIS_SECRET_KEY":
                 raise ValueError(
                     "⚠️ JWT_SECRET_KEY يجب تغييره في الإنتاج! "
-                    "استخدم: python scripts/generate_secret_key.py"
+                    "استخدم داخل البيئة الافتراضية: python -m scripts.generate_secret_key"
                 )
             if len(self.JWT_SECRET_KEY) < 32:
                 raise ValueError(

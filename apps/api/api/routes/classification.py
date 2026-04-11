@@ -57,7 +57,7 @@ async def classify_text(request: Request, body: ClassifyRequest):
     except ImportError:
         raise HTTPException(
             status_code=503,
-            detail="خدمة التصنيف غير متاحة. يرجى تثبيت متطلبات NLP: pip install torch transformers"
+            detail="خدمة التصنيف غير متاحة. يرجى تثبيت متطلبات NLP داخل البيئة الافتراضية: python -m pip install torch transformers"
         )
     except Exception as e:
         raise HTTPException(
@@ -97,7 +97,7 @@ async def classify_batch(
     except ImportError as e:
         raise HTTPException(
             status_code=503, 
-            detail="خدمة التصنيف غير متاحة. يرجى تثبيت متطلبات NLP: pip install torch transformers"
+            detail="خدمة التصنيف غير متاحة. يرجى تثبيت متطلبات NLP داخل البيئة الافتراضية: python -m pip install torch transformers"
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"خطأ في التصنيف: {str(e)}")
@@ -129,7 +129,7 @@ async def classify_document(
     except ImportError as e:
         raise HTTPException(
             status_code=503, 
-            detail="خدمة التصنيف غير متاحة. يرجى تثبيت متطلبات NLP: pip install torch transformers"
+            detail="خدمة التصنيف غير متاحة. يرجى تثبيت متطلبات NLP داخل البيئة الافتراضية: python -m pip install torch transformers"
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"خطأ في المعالجة: {str(e)}")

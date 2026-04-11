@@ -14,6 +14,15 @@ import sys
 from pathlib import Path
 
 
+API_DIR = str(Path(__file__).resolve().parents[1])
+if API_DIR not in sys.path:
+    sys.path.insert(0, API_DIR)
+
+from scripts.venv_guard import require_venv
+
+require_venv()
+
+
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "ui" / "index.html"
 JS_DIR = ROOT / "ui" / "js"

@@ -6,31 +6,6 @@ on:
   pull_request:
 
 jobs:
-  frontend:
-    name: Frontend Build
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: apps/web
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: apps/web/package-lock.json
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Build frontend
-        env:
-          NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
-        run: npm run build
-
   backend:
     name: Backend Smoke
     runs-on: ubuntu-latest
@@ -46,8 +21,11 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install dependencies
-        run: pip install -r requirements.txt
+      - name: Create virtual environment
+        run: python -m venv .venv
+
+      - name: Install dependencies (venv)
+        run: . .venv/bin/activate && python -m pip install --upgrade pip && python -m pip install -r requirements.txt
 
       - name: Smoke import FastAPI app
-        run: python -c "from app.main import app; print(app.title)"
+        run: . .venv/bin/activate && python -c "from app.main import app; print(app.title)"

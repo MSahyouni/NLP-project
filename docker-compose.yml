@@ -64,19 +64,17 @@ services:
   # Next.js Frontend
   web:
     build:
-      context: ./apps/web
-      dockerfile: ../../docker/web.Dockerfile
+      context: .
+      dockerfile: docker/web.Dockerfile
     container_name: nlp-web
     environment:
-      NEXT_PUBLIC_API_BASE_URL: http://api:8000
+      NEXT_PUBLIC_API_URL: http://api:8000
     ports:
       - "3000:3000"
     depends_on:
       - api
     networks:
       - nlp-network
-    volumes:
-      - ./apps/web:/app
 
   # Celery Worker
   worker:

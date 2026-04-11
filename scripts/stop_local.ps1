@@ -45,8 +45,8 @@ Stop-ByCommandPattern "api" @(
     "--app-dir `"$apiDir`""
 )
 Stop-ByCommandPattern "web" @(
-    "next\\dist\\bin\\next start -p",
-    "npm run start -- -p",
+    "next dev -p",
+    "npm run dev -- -p",
     "$webDir"
 )
 

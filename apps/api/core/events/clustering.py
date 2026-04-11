@@ -32,15 +32,21 @@ class EventClustering:
         except Exception:
             self._use_embeddings = False
         self._embed_svc = None  # lazy init
-        
-        # دمج Event Engine
-        try:
-            from core.events.event_engine import get_event_engine
-            self.event_engine = get_event_engine()
-            logger.info("✅ تم دمج Event Engine مع Event Clustering")
-        except ImportError:
-            self.event_engine = None
-            logger.warning("⚠️ Event Engine غير متاح") 
+        self.event_engine = None  # lazy init - defer heavy initialization
+        self._event_engine_initialized = False
+
+    def _get_event_engine(self):
+        """Lazily initialize Event Engine on first use (defers heavy work from startup)"""
+        if not self._event_engine_initialized:
+            try:
+                from core.events.event_engine import get_event_engine
+                self.event_engine = get_event_engine()
+                logger.info("✅ تم دمج Event Engine مع Event Clustering")
+            except ImportError:
+                self.event_engine = None
+                logger.warning("⚠️ Event Engine غير متاح")
+            self._event_engine_initialized = True
+        return self.event_engine 
 
     def _get_embedding_service(self):
         if self._embed_svc is None:
@@ -510,7 +516,7 @@ class EventClustering:
         # =====================================================
         # دمج Event Engine
         # =====================================================
-        if self.event_engine:
+        if self._get_event_engine():
             try:
                 # حساب Event Confidence Score محسّن
                 source_trust_scores = []
@@ -561,12 +567,12 @@ class EventClustering:
                     }
                     for doc in cluster
                 ]
-                entity_consistency = self.event_engine.calculate_entity_consistency(
+                entity_consistency = self._get_event_engine().calculate_entity_consistency(
                     documents_dict,
                     entities=entities_dict if entities_dict else None
                 )
                 
-                confidence_score = self.event_engine.calculate_confidence_score(
+                confidence_score = self._get_event_engine().calculate_confidence_score(
                     source_count=sources,
                     source_trust_scores=source_trust_scores if source_trust_scores else None,
                     recency_hours=recency_hours,
@@ -584,10 +590,10 @@ class EventClustering:
                     }
                     for doc in cluster
                 ]
-                timeline = self.event_engine.build_event_timeline(documents_dict, first_seen)
+                timeline = self._get_event_engine().build_event_timeline(documents_dict, first_seen)
                 
                 # استخراج المواقع الجغرافية (entities_dict تم تعريفه أعلاه)
-                locations = self.event_engine.extract_geographic_locations(
+                locations = self._get_event_engine().extract_geographic_locations(
                     documents_dict,
                     entities=entities_dict
                 )
@@ -602,7 +608,7 @@ class EventClustering:
                     for entry in timeline
                 ]
                 
-                status = self.event_engine.determine_event_status(
+                status = self._get_event_engine().determine_event_status(
                     source_count=sources,
                     confidence_score=confidence_score,
                     first_seen=first_seen,

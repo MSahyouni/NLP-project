@@ -10,6 +10,10 @@ from datetime import datetime, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from scripts.venv_guard import require_venv
+
+require_venv()
+
 from sqlalchemy.orm import Session
 from core.storage.database import (
     get_database_engine,

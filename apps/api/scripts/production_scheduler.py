@@ -8,7 +8,13 @@ import os
 import time
 from datetime import datetime, timedelta
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+API_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if API_DIR not in sys.path:
+    sys.path.insert(0, API_DIR)
+
+from scripts.venv_guard import require_venv
+
+require_venv()
 
 from scripts.simple_scheduler import fetch_and_save_rss
 from core.storage.data_retention import DataRetentionManager

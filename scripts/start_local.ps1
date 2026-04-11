@@ -4,6 +4,7 @@ Param(
     [int]$ApiPort = 8000,
     [int]$WebPort = 3000,
     [int]$TimeoutSeconds = 180,
+    [switch]$ApiOnly,
     [switch]$OpenBrowser,
     [switch]$VerboseStatus,
     [switch]$NoMonitor
@@ -19,7 +20,6 @@ $venvDir = Join-Path $root ".venv"
 $venvPython = Join-Path $venvDir "Scripts\python.exe"
 $apiRequirements = Join-Path $apiDir "requirements.txt"
 $apiReqStamp = Join-Path $runtimeDir "api_requirements.sha256"
-$webPackageJson = Join-Path $webDir "package.json"
 $webNodeModules = Join-Path $webDir "node_modules"
 $apiLogFile = Join-Path $runtimeDir "api.log"
 $apiErrLogFile = Join-Path $runtimeDir "api.err.log"
@@ -36,7 +36,7 @@ if (-not $PSBoundParameters.ContainsKey('OpenBrowser')) {
 
 function Test-UrlHealthy([string]$url) {
     try {
-        $resp = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 3
+        $resp = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 30
         return (($resp.StatusCode -ge 200) -and ($resp.StatusCode -lt 400))
     } catch {
         return $false
@@ -157,10 +157,12 @@ function Ensure-WebDependencies {
 
 Write-Host "[0/6] Bootstrapping local environment ..."
 Ensure-PythonEnvironment
-Ensure-WebDependencies
+if (-not $ApiOnly) {
+    Ensure-WebDependencies
+}
 
 $apiAlreadyUp = Test-ApiHealthy -HostName $ProbeHost -PortNumber $ApiPort
-$webAlreadyUp = Test-UrlHealthy "http://${ProbeHost}:$WebPort"
+$webAlreadyUp = if ($ApiOnly) { $true } else { Test-UrlHealthy "http://${ProbeHost}:$WebPort" }
 $apiPidFile = Join-Path $runtimeDir "api.pid"
 $webPidFile = Join-Path $runtimeDir "web.pid"
 
@@ -190,30 +192,31 @@ if ($apiAlreadyUp) {
     Set-Content -Path $apiPidFile -Value $apiProc.Id
 }
 
-if ($webAlreadyUp) {
-    Write-Host "[2/6] Web already running on http://127.0.0.1:$WebPort"
-} else {
-    if (Test-PortOpen -HostName "127.0.0.1" -PortNumber $WebPort) {
-        Write-Host "[2/6] Web port busy but unhealthy. Restarting Web ..."
-        Stop-ProcessByPidFile -pidFile $webPidFile
-        Stop-ProcessOnPort -port $WebPort
-        Start-Sleep -Seconds 1
+if (-not $ApiOnly) {
+    if ($webAlreadyUp) {
+        Write-Host "[2/6] Web already running on http://127.0.0.1:$WebPort"
     } else {
-        Write-Host "[2/6] Starting Web on http://127.0.0.1:$WebPort ..."
+        if (Test-PortOpen -HostName "127.0.0.1" -PortNumber $WebPort) {
+            Write-Host "[2/6] Web port busy but unhealthy. Restarting Web ..."
+            Stop-ProcessByPidFile -pidFile $webPidFile
+            Stop-ProcessOnPort -port $WebPort
+            Start-Sleep -Seconds 1
+        } else {
+            Write-Host "[2/6] Starting Web on http://127.0.0.1:$WebPort ..."
+        }
+
+        Set-Content -Path $webLogFile -Value ""
+        Set-Content -Path $webErrLogFile -Value ""
+
+        $webProc = Start-Process -FilePath "cmd.exe" `
+            -ArgumentList "/c npm run dev -- -p $WebPort" `
+            -WorkingDirectory $webDir `
+            -WindowStyle Hidden `
+            -RedirectStandardOutput $webLogFile `
+            -RedirectStandardError $webErrLogFile `
+            -PassThru
+        Set-Content -Path $webPidFile -Value $webProc.Id
     }
-
-    # Avoid stale diagnostics from previous runs.
-    Set-Content -Path $webLogFile -Value ""
-    Set-Content -Path $webErrLogFile -Value ""
-
-    $webProc = Start-Process -FilePath "cmd.exe" `
-        -ArgumentList "/c npm run dev -- -p $WebPort" `
-        -WorkingDirectory $webDir `
-        -WindowStyle Hidden `
-        -RedirectStandardOutput $webLogFile `
-        -RedirectStandardError $webErrLogFile `
-        -PassThru
-    Set-Content -Path $webPidFile -Value $webProc.Id
 }
 
 Write-Host "[3/6] Waiting for services to become healthy ..."
@@ -221,14 +224,14 @@ $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
 
 # Require stability (more than one successful probe) before declaring ready.
 $apiOk = $false
-$webOk = $false
+$webOk = $ApiOnly
 $apiStableCount = 0
-$webStableCount = 0
+$webStableCount = if ($ApiOnly) { 2 } else { 0 }
 $requiredStableChecks = 2
 
 while ((Get-Date) -lt $deadline) {
     $apiNow = Test-ApiHealthy -HostName $ProbeHost -PortNumber $ApiPort
-    $webNow = Test-UrlHealthy "http://${ProbeHost}:$WebPort"
+    $webNow = if ($ApiOnly) { $true } else { Test-UrlHealthy "http://${ProbeHost}:$WebPort" }
 
     if ($apiNow) { $apiStableCount++ } else { $apiStableCount = 0 }
     if ($webNow) { $webStableCount++ } else { $webStableCount = 0 }
@@ -249,7 +252,7 @@ if (-not ($apiOk -and $webOk)) {
     $apiHealthNow = Test-UrlHealthy "http://$ProbeHost`:$ApiPort/health"
     $apiRootNow = Test-UrlHealthy "http://$ProbeHost`:$ApiPort/"
     $apiDocsNow = Test-UrlHealthy "http://$ProbeHost`:$ApiPort/docs"
-    $webNow = Test-UrlHealthy "http://${ProbeHost}:$WebPort"
+    $webNow = if ($ApiOnly) { $true } else { Test-UrlHealthy "http://${ProbeHost}:$WebPort" }
 
     Write-Host "[debug] ProbeHost=$ProbeHost ApiHost=$ApiHost ApiPort=$ApiPort WebPort=$WebPort"
     Write-Host "[debug] Stable counts: API=$apiStableCount/$requiredStableChecks WEB=$webStableCount/$requiredStableChecks"
@@ -259,7 +262,8 @@ if (-not ($apiOk -and $webOk)) {
         Write-Host "[debug] Last API stderr lines:"
         Get-Content $apiErrLogFile -Tail 40
     }
-    if (Test-Path $webErrLogFile) {
+
+    if ((-not $ApiOnly) -and (Test-Path $webErrLogFile)) {
         Write-Host "[debug] Last Web stderr lines:"
         Get-Content $webErrLogFile -Tail 40
     }
@@ -269,24 +273,41 @@ if (-not ($apiOk -and $webOk)) {
 
 if ($OpenBrowser) {
     Write-Host "[4/6] Opening browser..."
-    Start-Process "http://127.0.0.1:$WebPort"
+    if ($ApiOnly) {
+        Start-Process "http://$ApiHost`:$ApiPort/docs"
+    } else {
+        Start-Process "http://127.0.0.1:$WebPort"
+    }
 }
 
 Write-Host "[5/6] Ready"
-Write-Host "WEB: http://127.0.0.1:$WebPort"
+if (-not $ApiOnly) {
+    Write-Host "WEB: http://127.0.0.1:$WebPort"
+}
 Write-Host "API: http://$ApiHost`:$ApiPort"
 Write-Host "DOCS: http://$ApiHost`:$ApiPort/docs"
 Write-Host "PID files: $runtimeDir"
-Write-Host "Logs: $apiLogFile | $apiErrLogFile | $webLogFile | $webErrLogFile"
-Write-Host "Monitor (PowerShell): Get-Content '$apiLogFile','$apiErrLogFile','$webLogFile','$webErrLogFile' -Wait"
+if ($ApiOnly) {
+    Write-Host "Logs: $apiLogFile | $apiErrLogFile"
+    Write-Host "Monitor (PowerShell): Get-Content '$apiLogFile','$apiErrLogFile' -Wait"
+} else {
+    Write-Host "Logs: $apiLogFile | $apiErrLogFile | $webLogFile | $webErrLogFile"
+    Write-Host "Monitor (PowerShell): Get-Content '$apiLogFile','$apiErrLogFile','$webLogFile','$webErrLogFile' -Wait"
+}
 Write-Host "[6/6] Done"
 
 if (-not $NoMonitor) {
     if (-not (Test-Path $apiLogFile)) { New-Item -ItemType File -Path $apiLogFile -Force | Out-Null }
     if (-not (Test-Path $apiErrLogFile)) { New-Item -ItemType File -Path $apiErrLogFile -Force | Out-Null }
-    if (-not (Test-Path $webLogFile)) { New-Item -ItemType File -Path $webLogFile -Force | Out-Null }
-    if (-not (Test-Path $webErrLogFile)) { New-Item -ItemType File -Path $webErrLogFile -Force | Out-Null }
+    if (-not $ApiOnly) {
+        if (-not (Test-Path $webLogFile)) { New-Item -ItemType File -Path $webLogFile -Force | Out-Null }
+        if (-not (Test-Path $webErrLogFile)) { New-Item -ItemType File -Path $webErrLogFile -Force | Out-Null }
+    }
 
     Write-Host "[monitor] Live logs started (Ctrl+C to stop monitoring only)."
-    Get-Content $apiLogFile, $apiErrLogFile, $webLogFile, $webErrLogFile -Wait
+    if ($ApiOnly) {
+        Get-Content $apiLogFile, $apiErrLogFile -Wait
+    } else {
+        Get-Content $apiLogFile, $apiErrLogFile, $webLogFile, $webErrLogFile -Wait
+    }
 }

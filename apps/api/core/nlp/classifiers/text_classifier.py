@@ -36,7 +36,7 @@ class ArabicTextClassifier:
         if not NLP_AVAILABLE:
             raise ImportError(
                 "متطلبات NLP غير مثبتة. قم بتثبيتها: "
-                "pip install torch transformers sentencepiece"
+                "python -m pip install torch transformers sentencepiece"
             )
         
         # إذا تم تحديد model_path، استخدم النموذج المدرب محلياً

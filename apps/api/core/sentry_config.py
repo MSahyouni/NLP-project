@@ -71,7 +71,7 @@ def init_sentry(dsn: Optional[str] = None, environment: Optional[str] = None) ->
         return True
         
     except ImportError:
-        logger.warning("⚠️ sentry-sdk not installed. Install it with: pip install sentry-sdk[fastapi]")
+        logger.warning("⚠️ sentry-sdk not installed. Install it in your venv with: python -m pip install sentry-sdk[fastapi]")
         return False
     except Exception as e:
         logger.error(f"❌ Failed to initialize Sentry: {str(e)}")

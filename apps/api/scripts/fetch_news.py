@@ -5,6 +5,10 @@ import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from scripts.venv_guard import require_venv
+
+require_venv()
+
 from datetime import datetime
 from core.ingestion.unified_manager import UnifiedIngestionManager
 from core.storage.database import get_database_engine, get_session_factory, Document

@@ -8,8 +8,8 @@ What it does:
 - Optionally forces full-text extraction for Sky News (and RT/Al Jazeera) from source_url
 
 Usage:
-  python scripts/retro_cleanup_documents.py --limit 500
-  python scripts/retro_cleanup_documents.py --limit 2000 --force-fulltext
+    Windows: .venv\Scripts\python apps/api/scripts/retro_cleanup_documents.py --limit 500
+    Linux/macOS: .venv/bin/python apps/api/scripts/retro_cleanup_documents.py --limit 2000 --force-fulltext
 """
 
 from __future__ import annotations
@@ -26,6 +26,14 @@ import requests
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
+
+API_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if API_DIR not in sys.path:
+    sys.path.insert(0, API_DIR)
+
+from scripts.venv_guard import require_venv
+
+require_venv()
 
 from configs.settings import settings
 from core.ingestion.content_extractor import extract_main_text
@@ -63,7 +71,6 @@ def needs_boilerplate_cleanup(domain: str, text: str) -> bool:
     ):
         return True
     return False
-
 
 def fetch_and_extract(url: str, title: Optional[str]) -> Optional[str]:
     try:

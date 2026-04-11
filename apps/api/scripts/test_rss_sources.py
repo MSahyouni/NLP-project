@@ -10,6 +10,10 @@ import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from scripts.venv_guard import require_venv
+
+require_venv()
+
 import requests
 import feedparser
 from typing import Dict, List, Tuple

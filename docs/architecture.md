@@ -2,8 +2,8 @@
 
 ## System Overview
 
-The NLP AI Platform is a modern, full-stack application combining:
-- **Frontend**: Next.js React application
+The NLP AI Platform is an application combining:
+- **Frontend**: Next.js operational dashboard in `apps/web`
 - **Backend**: FastAPI with async/await
 - **AI Engine**: Modular LLM + RAG system
 - **Infrastructure**: PostgreSQL, Redis, Milvus vector store
@@ -11,11 +11,11 @@ The NLP AI Platform is a modern, full-stack application combining:
 ## Core Components
 
 ### 1. Frontend (apps/web/)
-Next.js application with:
-- Server-side rendering (SSR)
-- API client for backend integration
-- Feature-based architecture
-- Tailwind CSS styling
+Operational dashboard with:
+- App Router shell
+- Incident map and risk overview
+- Live channels and incident ticker
+- Source health banner and ops summary
 
 ### 2. Backend (apps/api/)
 FastAPI application with:
@@ -36,8 +36,8 @@ Advanced NLP components:
 
 ```
 Request Flow:
-Client (Next.js) 
-  → FastAPI Router 
+Client Dashboard/API Consumer
+  → FastAPI Router
   → Feature Service 
   → AI Engine 
   → LLM/RAG Components 
@@ -47,7 +47,6 @@ Client (Next.js)
 ## Development
 
 ### Prerequisites
-- Node.js 20+
 - Python 3.11+
 - Docker & Docker Compose
 - PostgreSQL 16
@@ -63,7 +62,6 @@ Client (Next.js)
 # Start services
 docker-compose up -d
 
-# Frontend: http://localhost:3000
 # Backend: http://localhost:8000
 # API Docs: http://localhost:8000/docs
 ```

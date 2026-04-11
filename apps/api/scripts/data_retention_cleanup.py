@@ -5,7 +5,13 @@ Data Retention Cleanup Script
 
 import sys
 import os
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+API_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if API_DIR not in sys.path:
+    sys.path.insert(0, API_DIR)
+
+from scripts.venv_guard import require_venv
+
+require_venv()
 
 from core.storage.data_retention import get_retention_manager
 import argparse

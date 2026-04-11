@@ -1,5 +1,15 @@
 import logging
 import os
+import sys
+
+API_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if API_DIR not in sys.path:
+    sys.path.insert(0, API_DIR)
+
+from scripts.venv_guard import require_venv
+
+require_venv()
+
 from configs.settings import settings
 from core.ingestion.unified_manager import UnifiedIngestionManager
 

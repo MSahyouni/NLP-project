@@ -3,7 +3,17 @@ Generate Secure JWT Secret Key
 إنشاء مفتاح JWT آمن
 """
 
+import os
+import sys
 import secrets
+
+API_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if API_DIR not in sys.path:
+    sys.path.insert(0, API_DIR)
+
+from scripts.venv_guard import require_venv
+
+require_venv()
 
 def generate_secret_key():
     """إنشاء مفتاح JWT آمن"""

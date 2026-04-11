@@ -12,6 +12,15 @@ CI Check Script
 import sys
 import subprocess
 import importlib.util
+import os
+
+API_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if API_DIR not in sys.path:
+    sys.path.insert(0, API_DIR)
+
+from scripts.venv_guard import require_venv
+
+require_venv()
 
 
 def check_requirements():
@@ -37,7 +46,8 @@ def check_requirements():
     
     if missing:
         print(f"\n⚠️  المتطلبات المفقودة: {', '.join(missing)}")
-        print("   قم بتشغيل: pip install -r requirements.txt")
+        print("   Windows: .venv\\Scripts\\python -m pip install -r requirements.txt")
+        print("   Linux/macOS: .venv/bin/python -m pip install -r requirements.txt")
         return False
     
     print("✅ جميع المتطلبات الأساسية مثبتة")

@@ -359,6 +359,13 @@ try:
 except ImportError:
     pass
 
+# Search analytics (frontend telemetry)
+try:
+    from api.routes import search_analytics
+    app.include_router(search_analytics.router)
+except ImportError:
+    pass
+
 # P1: Hypothesis tracking
 try:
     from api.routes import hypotheses
