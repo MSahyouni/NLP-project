@@ -757,6 +757,8 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: {
         '@': resolve(__dirname, 'src'),
+        '@sentry/browser': resolve(__dirname, 'src/shims/sentry-browser.ts'),
+        '@vercel/analytics': resolve(__dirname, 'src/shims/vercel-analytics.ts'),
         child_process: resolve(__dirname, 'src/shims/child-process.ts'),
         'node:child_process': resolve(__dirname, 'src/shims/child-process.ts'),
         '@loaders.gl/worker-utils/dist/lib/process-utils/child-process-proxy.js': resolve(
@@ -841,7 +843,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
-      port: 3000,
+      port: 5173,
       open: !isE2E,
       hmr: isE2E ? false : undefined,
       watch: {
